@@ -27,4 +27,4 @@ import { InterfaceKit } from "interface-kit/react";
 {process.env.NODE_ENV === "development" && <InterfaceKit />}
 ```
 
-**Made by:** Josh Puckett · **License:** MIT · **Link:** [github.com/joshpuckett/interfacekit](https://github.com/joshpuckett/interfacekit)
+**Made by:** Josh Puckett · **License:** MIT · **Link:** [npmjs.com/package/interface-kit](https://www.npmjs.com/package/interface-kit)
