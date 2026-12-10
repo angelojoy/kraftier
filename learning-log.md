@@ -3,6 +3,7 @@
 Newest first. Add notes by hand, or with `/kraftier learn …`.
 
 ## 2026-12-10
+- **Install design tools "Global", not "Project".** Tools you want in every project (Motion AI Kit, Context7, Pencil) belong at the global level. "Project" only installs into the one folder the terminal happens to be in.
 - **Motion that feels good is mostly restraint.** Keyboard actions (⌘K, search) never animate. Things you do now and then (switching tabs, saving, the details sheet) get short, purposeful motion. Exits are faster than entrances.
 - **Test copy buttons with real clicks.** Browsers only allow copying after a real tap or click, so a script-triggered test fails even when the button works.
 - **A static site on GitHub Pages is enough to start.** No server or accounts needed. The same files work from the folder and online. Content lives in `assets/data.js`, so updating it doesn't mean touching the design.
