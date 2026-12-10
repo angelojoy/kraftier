@@ -1,12 +1,12 @@
-# ClaudeCraft rules
+# Kraftier rules
 
 Claude reads these in every project. A project's own `CLAUDE.md` wins if the two disagree.
-The `/claudecraft` command sets up, checks and updates this kit.
+The `/kraftier` command sets up, checks and updates this kit.
 
 ## Before building anything you can see
 1. Look at what the project is already built with (`package.json`, or the iOS project files). **Use what's there.** Don't add a second animation library if one is already in use.
 2. Read the project's `CLAUDE.md`, and its `design/` folder if it has one.
-3. If the project has no `CLAUDE.md`, suggest `/claudecraft start`.
+3. If the project has no `CLAUDE.md`, suggest `/kraftier start`.
 
 ## Which tool for which job
 | Job | Use |
@@ -49,4 +49,4 @@ Check that a package exists on npm and read its README (or ask Context7) before 
 Before saying UI work is finished, check it at phone width and desktop width, with reduced motion turned on. Run `review-animations` on any new motion. Say what you didn't check.
 
 ## Learning
-When I say "remember this" or "add to my rules", use `/claudecraft learn`.
+When I say "remember this" or "add to my rules", use `/kraftier learn`.

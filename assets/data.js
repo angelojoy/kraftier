@@ -1,6 +1,6 @@
-/* ClaudeCraft content.
+/* Kraftier content.
    Everything the site shows lives here. To add something, copy an item and change it.
-   /claudecraft sync keeps this in step with the .md files.
+   /kraftier sync keeps this in step with the .md files.
 
    Item fields:
      id      unique, lowercase-with-dashes (used in links and stats)
@@ -31,7 +31,7 @@ window.CC_DATA = {
   path: [
     { step: "Open your project in Claude Code", copy: "claude", note: "Run it inside your project folder." },
     { step: "Define the idea before the UI", copy: "/craft start", note: "Brief, principles, two directions." },
-    { step: "Set up rules and tools", copy: "/claudecraft start", note: "Works out your stack and suggests tools." },
+    { step: "Set up rules and tools", copy: "/kraftier start", note: "Works out your stack and suggests tools." },
     { step: "Add your animation library", copy: "npm install motion", note: "Or GSAP if you need scroll and timelines." },
     { step: "Build with a good prompt", copy: "Use /animate to build [the thing]. Use the motion library already in this project, respect reduced motion, and add a DialKit panel (development only) so I can tune it live.", note: "More prompts in each category." },
     { step: "Check it before you ship", copy: "Run /review-animations and /break-ui on [screen]. Check phone and desktop width with reduced motion on.", note: "Catch problems before users do." },
@@ -39,13 +39,13 @@ window.CC_DATA = {
 
   items: [
     // ── Start a project ──────────────────────────────────────────
-    { id: "cmd-claudecraft-start", type: "Command", cats: ["start"], title: "/claudecraft start", desc: "Sets up the project you're in: works out its stack, writes its rules, suggests tools.", copy: "/claudecraft start", doc: "claudecraft/SKILL.md" },
-    { id: "cmd-claudecraft-retrofit", type: "Command", cats: ["start", "polish"], title: "/claudecraft retrofit", desc: "For a project you already have. Sets it up, then audits motion and UI and lists fixes.", copy: "/claudecraft retrofit", doc: "claudecraft/SKILL.md" },
+    { id: "cmd-kraftier-start", type: "Command", cats: ["start"], title: "/kraftier start", desc: "Sets up the project you're in: works out its stack, writes its rules, suggests tools.", copy: "/kraftier start", doc: "kraftier/SKILL.md" },
+    { id: "cmd-kraftier-retrofit", type: "Command", cats: ["start", "polish"], title: "/kraftier retrofit", desc: "For a project you already have. Sets it up, then audits motion and UI and lists fixes.", copy: "/kraftier retrofit", doc: "kraftier/SKILL.md" },
     { id: "cmd-craft-start", type: "Command", cats: ["start"], title: "/craft start", desc: "A design process for new products: brief, principles, two directions, then build.", like: "Sketching before painting.", copy: "/craft start" },
-    { id: "cmd-claudecraft-status", type: "Command", cats: ["start", "setup"], title: "/claudecraft status", desc: "Checks your setup and tells you what's missing and how to fix it.", copy: "/claudecraft status" },
-    { id: "cmd-claudecraft-learn", type: "Command", cats: ["setup"], title: "/claudecraft learn …", desc: "Saves something you learned. If it's a rule, it offers to add it to your rules.", copy: "/claudecraft learn " },
-    { id: "cmd-claudecraft-add-tool", type: "Command", cats: ["setup"], title: "/claudecraft add-tool …", desc: "Adds a new tool to the kit: its own page, this site and the rules.", copy: "/claudecraft add-tool " },
-    { id: "file-project-template", type: "File", cats: ["start"], title: "Project rules template", desc: "A fill-in-the-blanks CLAUDE.md for one project: stack, design direction, tools.", file: "claudecraft/templates/project-CLAUDE.md" },
+    { id: "cmd-kraftier-status", type: "Command", cats: ["start", "setup"], title: "/kraftier status", desc: "Checks your setup and tells you what's missing and how to fix it.", copy: "/kraftier status" },
+    { id: "cmd-kraftier-learn", type: "Command", cats: ["setup"], title: "/kraftier learn …", desc: "Saves something you learned. If it's a rule, it offers to add it to your rules.", copy: "/kraftier learn " },
+    { id: "cmd-kraftier-add-tool", type: "Command", cats: ["setup"], title: "/kraftier add-tool …", desc: "Adds a new tool to the kit: its own page, this site and the rules.", copy: "/kraftier add-tool " },
+    { id: "file-project-template", type: "File", cats: ["start"], title: "Project rules template", desc: "A fill-in-the-blanks CLAUDE.md for one project: stack, design direction, tools.", file: "kraftier/templates/project-CLAUDE.md" },
 
     // ── Web design ───────────────────────────────────────────────
     { id: "prompt-polish-screen", type: "Prompt", cats: ["web", "polish"], title: "Polish a screen", desc: "Get a critique ordered by impact, then the top fixes made.", copy: "Use /impeccable and /emil-design-eng to critique [screen]. List problems from biggest to smallest, then fix the top 5. Check it at phone and desktop width." },
@@ -93,10 +93,10 @@ window.CC_DATA = {
     { id: "devtool-agentation", type: "Dev tool", cats: ["polish", "web"], title: "Agentation", desc: "Leave notes on your page; Claude reads them. Building only.", like: "Sticky notes Claude can read.", copy: "npm install agentation -D", doc: "tools/dev-tools/agentation.md", link: "https://agentation.com", by: "Benji Taylor", license: "PolyForm Shield" },
 
     // ── Setup & tools ────────────────────────────────────────────
-    { id: "file-install", type: "File", cats: ["setup"], title: "Install script", desc: "Connects /claudecraft and the rules to Claude in one command.", copy: "bash install.sh", file: "install.sh" },
+    { id: "file-install", type: "File", cats: ["setup"], title: "Install script", desc: "Connects /kraftier and the rules to Claude in one command.", copy: "bash install.sh", file: "install.sh" },
     { id: "file-rules", type: "File", cats: ["setup"], title: "The rules", desc: "What Claude follows in every project. Edit it to make it yours.", file: "rules/rules.md" },
     { id: "file-about-me", type: "File", cats: ["setup"], title: "About-me template", desc: "Tell Claude who you are, in five lines.", file: "rules/about-me.example.md" },
-    { id: "file-skill", type: "File", cats: ["setup"], title: "The /claudecraft command", desc: "The skill file that powers /claudecraft.", file: "claudecraft/SKILL.md" },
+    { id: "file-skill", type: "File", cats: ["setup"], title: "The /kraftier command", desc: "The skill file that powers /kraftier.", file: "kraftier/SKILL.md" },
     { id: "mcp-context7", type: "MCP", cats: ["setup"], title: "Context7", desc: "Up-to-date docs for any library, so Claude doesn't guess.", like: "The newest manual, not memory.", copy: "claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp", doc: "tools/mcp-servers/context7.md", link: "https://context7.com", by: "Upstash" },
     { id: "mcp-agentation", type: "MCP", cats: ["setup", "polish"], title: "Agentation MCP", desc: "Lets Claude read your Agentation notes.", like: "The mailbox for your sticky notes.", copy: "claude mcp add --scope user agentation -- npx -y agentation-mcp server", doc: "tools/mcp-servers/agentation-mcp.md", link: "https://agentation.com/mcp", by: "Benji Taylor", license: "PolyForm Shield" },
     { id: "mcp-pencil", type: "MCP", cats: ["setup", "web"], title: "Pencil", desc: "A design canvas Claude can draw in. Install the app.", like: "A shared sketchbook.", doc: "tools/mcp-servers/pencil.md", link: "https://pencil.dev", by: "Pencil" },
@@ -107,6 +107,6 @@ window.CC_DATA = {
     ["2026-12-10", "Felt like an app: Saved items, ⌘K quick copy, project progress, toasts, sliding tabs, drag-to-close sheet. Anonymous stats on."],
     ["2026-12-10", "Turned the dashboard into a site: categories, search, guided start, downloads."],
     ["2026-12-10", "Made it public-ready: plain-language docs, a page per tool, installer, license."],
-    ["2026-12-10", "Created ClaudeCraft."],
+    ["2026-12-10", "Created Kraftier."],
   ],
 };

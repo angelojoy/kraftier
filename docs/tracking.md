@@ -1,4 +1,4 @@
-# Seeing who uses ClaudeCraft
+# Seeing who uses Kraftier
 
 There are two places people use the kit: **the website** (GitHub Pages) and **the GitHub repo** (downloading or cloning it). Each one is counted differently.
 
@@ -13,7 +13,7 @@ On your repo, go to **Insights → Traffic**. You'll see:
 | **Referring sites** | Where they came from (LinkedIn, X, Google…) |
 | **Popular content** | Which files they read |
 
-⚠ GitHub only keeps the last **14 days**. To keep a history, ask Claude: *"Save this week's ClaudeCraft traffic to docs/stats.md"*, or set up a weekly scheduled task to do it.
+⚠ GitHub only keeps the last **14 days**. To keep a history, ask Claude: *"Save this week's Kraftier traffic to docs/stats.md"*, or set up a weekly scheduled task to do it.
 
 **Stars** and **forks** (top of the repo) show who bookmarked or copied the kit.
 
@@ -21,7 +21,7 @@ On your repo, go to **Insights → Traffic**. You'll see:
 
 ## 2. The website: already on (PostHog)
 
-Stats go to the PostHog project in `assets/config.js`. Every event carries `site = claudecraft`, so filter by that if the project also holds other data. No cookies are used (`persistence: memory`), so each visit counts as a new visitor.
+Stats go to the PostHog project in `assets/config.js`. Every event carries `site = kraftier`, so filter by that if the project also holds other data. No cookies are used (`persistence: memory`), so each visit counts as a new visitor.
 
 ### What's counted
 

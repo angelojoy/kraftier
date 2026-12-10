@@ -6,7 +6,7 @@
 
 > Typing the name (`/animate`) is the only *guaranteed* way to use a skill. Otherwise Claude decides whether it fits.
 
-These are the skills ClaudeCraft's rules refer to. ClaudeCraft doesn't include them; get each one from its maker.
+These are the skills Kraftier's rules refer to. Kraftier doesn't include them; get each one from its maker.
 
 ## Install most skills
 Many skills install with the `skills` tool:
@@ -63,4 +63,4 @@ Or copy the skill's folder into `~/.claude/skills/`.
 | Skill | What it does |
 |---|---|
 | `craft` | A full design process: brief → principles → two directions → build → case study. |
-| `claudecraft` | This kit's own command. It sets up projects, checks your setup and saves what you learn. |
+| `kraftier` | This kit's own command. It sets up projects, checks your setup and saves what you learn. |

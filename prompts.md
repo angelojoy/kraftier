@@ -5,11 +5,11 @@ Swap the bits in [brackets] for your own.
 ## Getting started
 | Goal | Type |
 |---|---|
-| Set up this project | `/claudecraft start` |
-| Upgrade a project I already have | `/claudecraft retrofit` |
-| Check my setup | `/claudecraft status` |
-| Save something I learned | `/claudecraft learn [what you learned]` |
-| Add a new tool | `/claudecraft add-tool [name]` |
+| Set up this project | `/kraftier start` |
+| Upgrade a project I already have | `/kraftier retrofit` |
+| Check my setup | `/kraftier status` |
+| Save something I learned | `/kraftier learn [what you learned]` |
+| Add a new tool | `/kraftier add-tool [name]` |
 
 ## Build an animation properly
 ```

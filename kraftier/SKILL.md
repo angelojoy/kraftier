@@ -1,13 +1,13 @@
 ---
-name: claudecraft
-description: Set up, audit and keep up to date the user's AI design-engineering kit (ClaudeCraft): shared rules, the right skills/MCPs/libraries per project, a toolbox, and a learning log. Use when the user types /claudecraft, asks to set up rules for a project, start a project "the ClaudeCraft way", check their Claude setup, retrofit an existing project with their tools, add a new tool or skill to their toolbox, sync the ClaudeCraft dashboard, or says "remember this / add to my rules".
+name: kraftier
+description: Set up, audit and keep up to date the user's AI design-engineering kit (Kraftier): shared rules, the right skills/MCPs/libraries per project, a toolbox, and a learning log. Use when the user types /kraftier, asks to set up rules for a project, start a project "the Kraftier way", check their Claude setup, retrofit an existing project with their tools, add a new tool or skill to their toolbox, sync the Kraftier dashboard, or says "remember this / add to my rules".
 ---
 
-# ClaudeCraft
+# Kraftier
 
 ## Where things are
-This skill folder sits inside the ClaudeCraft repo. Find the repo root first:
-`REPO=$(dirname "$(readlink ~/.claude/skills/claudecraft || echo ~/.claude/skills/claudecraft)")`
+This skill folder sits inside the Kraftier repo. Find the repo root first:
+`REPO=$(dirname "$(readlink ~/.claude/skills/kraftier || echo ~/.claude/skills/kraftier)")`
 
 | Path | What |
 |---|---|
@@ -19,12 +19,12 @@ This skill folder sits inside the ClaudeCraft repo. Find the repo root first:
 | `$REPO/index.html` + `assets/` | The site. Content is in `assets/data.js` (categories, path, items); settings in `assets/config.js`. |
 | `templates/project-CLAUDE.md` | Template for a project's rules file (next to this file). |
 
-`/craft` (if installed) is the design *process*. ClaudeCraft is the *tools and rules*. Suggest `/craft` for a new project with no `design/` folder.
+`/craft` (if installed) is the design *process*. Kraftier is the *tools and rules*. Suggest `/craft` for a new project with no `design/` folder.
 
 Write for a 15-year-old: short sentences, plain words, an analogy where it helps. The repo may be public, so never put private details (emails, client names, secrets) into repo files. Personal things go in `~/.claude/CLAUDE.md`.
 
 ## Commands
-The user types `/claudecraft` and optionally a command. With no command: `start` if the current folder has no `CLAUDE.md`, otherwise `status`.
+The user types `/kraftier` and optionally a command. With no command: `start` if the current folder has no `CLAUDE.md`, otherwise `status`.
 
 ### `start`: set up the current project
 1. Work out the stack from `package.json` (motion, framer-motion, gsap, three, next, vite, expo, react-native, tailwind) or Xcode/Swift files. Report it in 3–4 lines.
@@ -35,12 +35,12 @@ The user types `/claudecraft` and optionally a command. With no command: `start`
 6. Name the 3–5 most useful skills for this project and one good first prompt from `prompts.md`.
 
 ### `retrofit`: upgrade an existing project
-Do `start`, then a read-only audit: `improve-animations` (motion), `impeccable` (UI), `find-animation-opportunities`, and layout-shift risks for web apps. Write the results to `design/claudecraft-audit.md` in the project, biggest impact first, and ask which to do.
+Do `start`, then a read-only audit: `improve-animations` (motion), `impeccable` (UI), `find-animation-opportunities`, and layout-shift risks for web apps. Write the results to `design/kraftier-audit.md` in the project, biggest impact first, and ask which to do.
 
 ### `status`: check the setup
 Report as a checklist:
 - `~/.claude/CLAUDE.md` exists and contains the `@…/rules/rules.md` line, and that file exists
-- `~/.claude/skills/claudecraft` points to `$REPO/claudecraft`
+- `~/.claude/skills/kraftier` points to `$REPO/kraftier`
 - every skill named in `tools/skills/README.md` is in `~/.claude/skills/`
 - every MCP server in `tools/README.md` appears in `claude mcp list`
 For each missing item, give the exact command from its tool page. Don't install without asking.

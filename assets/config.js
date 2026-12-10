@@ -1,7 +1,7 @@
 /* Site settings. */
 window.CC_CONFIG = {
   // Your GitHub "username/repo". Used for the download and "view on GitHub" links.
-  repo: "angelojoy/claudecraft",
+  repo: "angelojoy/kraftier",
   branch: "main",
 
   /* Usage stats. Set provider to null to turn tracking off.
@@ -14,6 +14,6 @@ window.CC_CONFIG = {
     provider: "posthog",
     key: "phc_rjRqo82M9UxBYLKjdoqBC3Lxmzb9BizHeJYexPJmZhTw",
     host: "https://eu.i.posthog.com",
-    site: "claudecraft", // every event is tagged with this, so you can filter it in PostHog
+    site: "kraftier", // every event is tagged with this, so you can filter it in PostHog
   },
 };

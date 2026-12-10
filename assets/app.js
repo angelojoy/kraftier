@@ -1,4 +1,4 @@
-/* ClaudeCraft site. Plain JavaScript, no build step: works from GitHub Pages or straight from the folder. */
+/* Kraftier site. Plain JavaScript, no build step: works from GitHub Pages or straight from the folder. */
 (() => {
   const D = window.CC_DATA, C = window.CC_CONFIG || {};
   const $ = s => document.querySelector(s);
@@ -45,7 +45,7 @@
       disable_session_recording: true, enable_heatmaps: false, capture_dead_clicks: false,
       disable_surveys: true, advanced_disable_feature_flags: true,
     });
-    window.posthog.register({ site: A.site || "claudecraft" });
+    window.posthog.register({ site: A.site || "kraftier" });
   }
   if (statsOn && A.provider === "goatcounter" && A.code) {
     const s = document.createElement("script");
@@ -68,7 +68,7 @@
   $("#ghLink").href = repoUrl;
   $("#dlKit").href = `${repoUrl}/archive/refs/heads/${C.branch}.zip`;
   $("#dlKit").addEventListener("click", () => track("download_kit"));
-  $("#cloneCmd").textContent = `git clone ${repoUrl}.git ~/claudecraft`;
+  $("#cloneCmd").textContent = `git clone ${repoUrl}.git ~/kraftier`;
   $("#updated").textContent = `Updated ${D.updated}`;
   // Give static copy buttons their icons.
   $$(".code .copy").forEach(b => { b.querySelector(".ic").innerHTML = ICON.copy + ICON.check; b.querySelector(".lbl").innerHTML = '<span class="l1">Copy</span><span class="l2">Copied</span>'; });

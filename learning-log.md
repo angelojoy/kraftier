@@ -1,6 +1,6 @@
 # Learning log
 
-Newest first. Add notes by hand, or with `/claudecraft learn …`.
+Newest first. Add notes by hand, or with `/kraftier learn …`.
 
 ## 2026-12-10
 - **Motion that feels good is mostly restraint.** Keyboard actions (⌘K, search) never animate. Things you do now and then (switching tabs, saving, the details sheet) get short, purposeful motion. Exits are faster than entrances.
@@ -11,4 +11,4 @@ Newest first. Add notes by hand, or with `/claudecraft learn …`.
 - **Libraries are per project; skills and MCP servers can be for every project.** Add MCP servers with `--scope user`.
 - **Tuning tools (DialKit, InterfaceKit, Agentation) are for building only.** Show them only in development and never ship them.
 - **Check the real source.** The "12 principles of animation" skill now lives inside Raphael Salaja's `userinterface-wiki` skill. The library list I started from also credited some tools to the wrong person, so always check the npm page.
-- Set up ClaudeCraft: shared rules, the `/claudecraft` command, tool pages and this log.
+- Set up Kraftier: shared rules, the `/kraftier` command, tool pages and this log.
