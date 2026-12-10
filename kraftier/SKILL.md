@@ -59,7 +59,7 @@ Look it up (npm with `npm view <pkg>`, its README, or Context7). Check the autho
 4. Run **sync**. Ask before installing it.
 
 ### `sync`: update the site
-Update `$REPO/assets/data.js` to match the `.md` files. Each tool page, prompt and command is one item (id, type, cats, title, desc, like, copy, doc, link, file, by, license). Categories: start, web, mobile, motion, polish, setup. Set `updated` to today and add a `changelog` line. Check the syntax: `node -e "global.window={};require('$REPO/assets/data.js');console.log(window.CC_DATA.items.length)"`.
+Update `$REPO/assets/data.js` to match the `.md` files. Each tool page, prompt and command is one item (id, type, cats, title, desc, like, copy, doc, link, file, by, license). Categories: start, web, mobile, motion, polish, setup. Set `updated` to today and add a `changelog` line. Then bump the `?v=` tag on every asset link in `index.html` and `brand.html` (use the short git hash) so browsers fetch the new files. Check the syntax: `node -e "global.window={};require('$REPO/assets/data.js');console.log(window.CC_DATA.items.length)"`.
 
 ### `open`
 `open "$REPO/index.html"`, or the live site if the repo has GitHub Pages on.
