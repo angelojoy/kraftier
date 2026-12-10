@@ -1,3 +1,5 @@
+<img src="brand/kraftier-mark.svg" width="72" alt="Kraftier mark">
+
 # Kraftier
 
 **A starter kit that makes Claude Code a better design partner.** It gives Claude a set of rules, picks the right tool for each job, and remembers what you learn.
@@ -76,6 +78,7 @@ It shows what's installed and what's missing, and how to fix each one.
 | File or folder | What it is |
 |---|---|
 | [`index.html`](index.html) | The site. It's online at GitHub Pages, or you can open it straight from the folder. |
+| [`brand.html`](brand.html) | The logo: live version, colours, do's and don'ts, downloads. |
 | [`assets/data.js`](assets/data.js) | Everything the site shows: categories, prompts, tools. Add things here. |
 | [`assets/config.js`](assets/config.js) | Site settings, including usage stats (off until you switch them on). |
 | [`docs/tracking.md`](docs/tracking.md) | How to see how many people use the kit. |

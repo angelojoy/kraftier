@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 2 2" width="512" height="512">
+  <title>Kraftier</title>
+  <defs>
+    <rect id="d" x="-.62" y="-.62" width="1.24" height="1.24" rx=".12" transform="rotate(45)"/>
+    <clipPath id="top"><rect x="-1" y="-1" width="2" height=".7125"/></clipPath>
+    <clipPath id="mid"><rect x="-1" y="-.2325" width="2" height=".465"/></clipPath>
+    <clipPath id="bot"><rect x="-1" y=".2875" width="2" height=".7125"/></clipPath>
+  </defs>
+  <g clip-path="url(#top)"><use href="#d" fill="#e2683d" transform="translate(.04 0)"/></g>
+  <g clip-path="url(#mid)"><use href="#d" fill="#d4552b"/></g>
+  <g clip-path="url(#bot)"><use href="#d" fill="#b9461f" transform="translate(-.04 0)"/></g>
+</svg>

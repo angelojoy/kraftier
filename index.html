@@ -9,14 +9,14 @@
 <meta property="og:description" content="Copy what you need for your next design project: prompts, commands, skills and tools for Claude Code.">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='8' y='8' width='16' height='16' rx='4' transform='rotate(45 16 16)' fill='%23d4552b'/></svg>">
+<link rel="icon" href="brand/kraftier-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#results">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#" data-home><i aria-hidden="true"></i>Kraftier</a>
+  <a class="brand" href="#" data-home data-mark-host><canvas class="mark" data-kraftier-mark data-interactive aria-hidden="true"></canvas>Kraftier</a>
   <div class="top-actions">
     <button class="btn ghost quick" id="openPalette" aria-label="Quick copy (Command K)">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
@@ -29,6 +29,7 @@
 
 <main class="wrap">
   <section class="hero">
+    <a class="hero-mark" href="brand.html" data-mark-host aria-label="About the Kraftier mark"><canvas data-kraftier-mark data-interactive data-idle aria-hidden="true"></canvas></a>
     <h1>Copy what you need for your next project.</h1>
     <p class="lede">Prompts, commands and tools that make Claude Code a better design partner. Pick a category, save your favourites, copy in one tap.</p>
     <label class="search">
@@ -82,7 +83,7 @@
 <footer class="foot wrap">
   <p><strong>Keeping it up to date:</strong> this site reads <code>assets/data.js</code>. Change things with <code>/kraftier learn</code> or <code>add-tool</code> and both the <code>.md</code> files and this site update.</p>
   <p id="statsNote" hidden><strong>Stats:</strong> this site counts visits and which items get copied, anonymously, with no cookies. It never records what you search or who you are. Your saved items stay in your own browser.</p>
-  <p class="muted"><span id="updated"></span> · Tools belong to their makers and keep their own licenses. Kraftier is MIT.</p>
+  <p class="muted"><a href="brand.html">Brand</a> · <span id="updated"></span> · Tools belong to their makers and keep their own licenses. Kraftier is MIT.</p>
 </footer>
 
 <!-- Details sheet -->
@@ -110,6 +111,7 @@
 
 <div class="toast-region" aria-live="polite" aria-atomic="true"><div class="toast" id="toast" role="status"><span class="toast-ic" aria-hidden="true"></span><span id="toastText"></span></div></div>
 
+<script src="assets/mark.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
