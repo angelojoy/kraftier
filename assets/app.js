@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const isLocal = location.protocol === "file:";
+  const isLocal = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\]|.*\.local)$/.test(location.hostname);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(hover: none)");
   const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
