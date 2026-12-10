@@ -2,7 +2,11 @@
 
 **A starter kit that makes Claude Code a better design partner.** It gives Claude a set of rules, picks the right tool for each job, and remembers what you learn.
 
-👉 **[Open the site](https://angelojoy.github.io/claudecraft/)** to browse by Web, Mobile, Animation and more, then copy what you need.
+👉 **[Open the site](https://angelojoy.github.io/claudecraft/)**: browse by Web, Mobile, Animation and more, then copy what you need.
+
+- ⭐ **Save** what you use a lot. It waits in the *Saved* tab (in your browser).
+- ⌘K **Quick copy**: type a few letters, press Enter, done.
+- ✅ **Starting a project?** Follow the 6 steps; each one ticks off as you copy it.
 
 Made for people who design and build websites and apps and care about how they *feel*: motion, polish, small details.
 

@@ -19,9 +19,13 @@ On your repo, go to **Insights → Traffic**. You'll see:
 
 **Zip downloads** aren't counted by GitHub. If you want an exact download number, publish a **Release** and attach the zip. GitHub counts each release download. Then point the site's "Download kit" button at the release.
 
-## 2. The website: switch it on in one line
+## 2. The website: already on (PostHog)
 
-The site already reports these events. They go nowhere until you choose a stats service:
+Stats go to the PostHog project in `assets/config.js`. Every event carries `site = claudecraft`, so filter by that if the project also holds other data. No cookies are used (`persistence: memory`), so each visit counts as a new visitor.
+
+### What's counted
+
+These events are sent:
 
 | Event | When |
 |---|---|
@@ -31,17 +35,21 @@ The site already reports these events. They go nowhere until you choose a stats 
 | `open_item` | They open an item's details |
 | `download_file` / `download_kit` | They download a file or the whole kit |
 | `open_link` | They click through to a tool's website |
+| `save` / `unsave` | They star or unstar an item |
+| `palette_open` / `palette_use` | They use ⌘K quick copy |
 
 It **never** records what people type in search, and never records names or emails.
 
-### Pick one service
+### Switching service
+
+You can swap to another service at any time:
 
 | Service | Good because | Cost |
 |---|---|---|
 | **PostHog** (recommended) | Charts of exactly which prompts get copied. Claude can read it for you ("what got copied most this week?"). Runs without cookies here. | Free up to 1M events/month |
 | **GoatCounter** | Very simple, open source, no cookies. | Free for personal use |
 
-### Switch it on
+### How to set a service
 1. Make an account and a project.
 2. Open `assets/config.js` and fill in one line:
    ```js
@@ -54,4 +62,4 @@ It **never** records what people type in search, and never records names or emai
 3. Push to GitHub. Stats start immediately. Opening the site from your own folder never counts.
 
 ### Be upfront
-If you turn stats on, add a line to the site footer like *"Anonymous usage stats help me see which tools are useful."* People trust what they're told about.
+The site footer tells visitors that usage is counted anonymously. It appears automatically whenever stats are on.

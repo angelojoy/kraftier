@@ -3,6 +3,8 @@
 Newest first. Add notes by hand, or with `/claudecraft learn …`.
 
 ## 2026-12-10
+- **Motion that feels good is mostly restraint.** Keyboard actions (⌘K, search) never animate. Things you do now and then (switching tabs, saving, the details sheet) get short, purposeful motion. Exits are faster than entrances.
+- **Test copy buttons with real clicks.** Browsers only allow copying after a real tap or click, so a script-triggered test fails even when the button works.
 - **A static site on GitHub Pages is enough to start.** No server or accounts needed. The same files work from the folder and online. Content lives in `assets/data.js`, so updating it doesn't mean touching the design.
 - **Measure what matters:** which prompts get copied, not just page views. GitHub Insights only keeps 14 days.
 - **Skills don't always switch on by themselves.** Claude uses one when it thinks it fits. Typing `/skill-name` is the only sure way.

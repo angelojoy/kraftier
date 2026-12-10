@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClaudeCraft: copy what you need for your next project</title>
 <meta name="description" content="Prompts, commands, skills and tools that make Claude Code a better design partner. Organised by web, mobile, animation and polish.">
+<meta property="og:title" content="ClaudeCraft">
+<meta property="og:description" content="Copy what you need for your next design project: prompts, commands, skills and tools for Claude Code.">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='8' y='8' width='16' height='16' rx='4' transform='rotate(45 16 16)' fill='%23d4552b'/></svg>">
@@ -16,7 +18,11 @@
 <header class="top">
   <a class="brand" href="#" data-home><i aria-hidden="true"></i>ClaudeCraft</a>
   <div class="top-actions">
-    <a class="btn ghost" id="ghLink" href="#" target="_blank" rel="noopener">GitHub</a>
+    <button class="btn ghost quick" id="openPalette" aria-label="Quick copy (Command K)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      Quick copy <kbd>⌘K</kbd>
+    </button>
+    <a class="btn ghost hide-sm" id="ghLink" href="#" target="_blank" rel="noopener">GitHub</a>
     <a class="btn primary" id="dlKit" href="#">Download kit</a>
   </div>
 </header>
@@ -24,7 +30,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>Copy what you need for your next project.</h1>
-    <p class="lede">Prompts, commands and tools that make Claude Code a better design partner. Pick a category or search, then copy.</p>
+    <p class="lede">Prompts, commands and tools that make Claude Code a better design partner. Pick a category, save your favourites, copy in one tap.</p>
     <label class="search">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
       <input id="q" type="search" placeholder="Search prompts, tools, commands…" autocomplete="off" spellcheck="false" aria-label="Search">
@@ -32,13 +38,19 @@
     </label>
   </section>
 
-  <nav class="tabs" id="tabs" aria-label="Categories"></nav>
+  <nav class="tabs" aria-label="Categories">
+    <div class="tabs-track" id="tabsTrack">
+      <div class="tab-list" id="tabs"></div>
+      <div class="tab-list tab-active-layer" id="tabsActive" aria-hidden="true"></div>
+    </div>
+  </nav>
 
   <section id="path" class="path" hidden>
     <div class="section-head">
       <h2>Starting a new project?</h2>
-      <p>Six steps. Copy each one as you go.</p>
+      <p><span id="pathProgress">Six steps. Copy each one as you go.</span> <button class="link-btn" id="pathReset" hidden>Start over</button></p>
     </div>
+    <div class="progress" aria-hidden="true"><span id="pathBar"></span></div>
     <ol id="pathList"></ol>
   </section>
 
@@ -58,9 +70,9 @@
       <div>
         <h2>Set it up</h2>
         <ol class="setup">
-          <li><span>Download the kit, or clone it:</span><div class="code"><code id="cloneCmd"></code><button class="copy" data-copy-from="cloneCmd" data-id="setup-clone">Copy</button></div></li>
-          <li><span>Run the installer:</span><div class="code"><code>bash ~/claudecraft/install.sh</code><button class="copy" data-copy="bash ~/claudecraft/install.sh" data-id="setup-install">Copy</button></div></li>
-          <li><span>In any project, type:</span><div class="code"><code>/claudecraft status</code><button class="copy" data-copy="/claudecraft status" data-id="setup-status">Copy</button></div></li>
+          <li><span>Download the kit, or clone it:</span><div class="code"><code id="cloneCmd"></code><button class="copy" data-copy-from="cloneCmd" data-id="setup-clone" data-label="Clone command"><span class="ic" aria-hidden="true"></span><span class="lbl">Copy</span></button></div></li>
+          <li><span>Run the installer:</span><div class="code"><code>bash ~/claudecraft/install.sh</code><button class="copy" data-copy="bash ~/claudecraft/install.sh" data-id="setup-install" data-label="Install command"><span class="ic" aria-hidden="true"></span><span class="lbl">Copy</span></button></div></li>
+          <li><span>In any project, type:</span><div class="code"><code>/claudecraft status</code><button class="copy" data-copy="/claudecraft status" data-id="setup-status" data-label="/claudecraft status"><span class="ic" aria-hidden="true"></span><span class="lbl">Copy</span></button></div></li>
         </ol>
       </div>
     </div>
@@ -68,18 +80,35 @@
 </main>
 
 <footer class="foot wrap">
-  <p><strong>Keeping it up to date:</strong> this site reads <code>assets/data.js</code>. Change things with <code>/claudecraft learn</code> or <code>add-tool</code> and both the <code>.md</code> files and this site update. Edited a <code>.md</code> file by hand? Ask Claude to “sync the ClaudeCraft site”.</p>
+  <p><strong>Keeping it up to date:</strong> this site reads <code>assets/data.js</code>. Change things with <code>/claudecraft learn</code> or <code>add-tool</code> and both the <code>.md</code> files and this site update.</p>
+  <p id="statsNote" hidden><strong>Stats:</strong> this site counts visits and which items get copied, anonymously, with no cookies. It never records what you search or who you are. Your saved items stay in your own browser.</p>
   <p class="muted"><span id="updated"></span> · Tools belong to their makers and keep their own licenses. ClaudeCraft is MIT.</p>
 </footer>
 
+<!-- Details sheet -->
 <dialog id="sheet" aria-labelledby="sheetTitle">
-  <div class="sheet-inner">
+  <div class="sheet-inner" id="sheetInner">
+    <div class="grabber" id="grabber" aria-hidden="true"></div>
     <button class="close" id="sheetClose" aria-label="Close">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
     </button>
     <div id="sheetBody"></div>
   </div>
 </dialog>
+
+<!-- Quick copy palette (keyboard first: opens instantly, no animation) -->
+<dialog id="palette" aria-label="Quick copy">
+  <div class="palette-inner">
+    <label class="palette-search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+      <input id="pq" type="text" placeholder="Type to find, Enter to copy" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="plist" aria-autocomplete="list">
+    </label>
+    <ul id="plist" role="listbox"></ul>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> copy</span><span><kbd>⇧</kbd><kbd>↵</kbd> details</span><span><kbd>esc</kbd> close</span></div>
+  </div>
+</dialog>
+
+<div class="toast-region" aria-live="polite" aria-atomic="true"><div class="toast" id="toast" role="status"><span class="toast-ic" aria-hidden="true"></span><span id="toastText"></span></div></div>
 
 <script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
