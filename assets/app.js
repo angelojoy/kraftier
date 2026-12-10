@@ -68,23 +68,23 @@
   $("#ghLink").href = repoUrl;
   $("#dlKit").href = `${repoUrl}/archive/refs/heads/${C.branch}.zip`;
   $("#dlKit").addEventListener("click", () => track("download_kit"));
-  $("#cloneCmd").textContent = `git clone ${repoUrl}.git ~/kraftier`;
+  const cloneText = `git clone ${repoUrl}.git ~/kraftier`;
   $("#updated").textContent = `Updated ${D.updated}`;
   // Give static copy buttons their icons.
   $$(".code .copy").forEach(b => { b.querySelector(".ic").innerHTML = ICON.copy + ICON.check; b.querySelector(".lbl").innerHTML = '<span class="l1">Copy</span><span class="l2">Copied</span>'; });
 
   /* ---------- State <-> URL ---------- */
-  const state = { cat: "all", type: null, q: "" };
+  const state = { cat: "start", type: null, q: "" };
   const CATS = ["all", "saved", ...D.categories.map(c => c.id)];
   const readHash = () => {
     const h = new URLSearchParams(location.hash.slice(1));
-    state.cat = CATS.includes(h.get("cat")) ? h.get("cat") : "all";
+    state.cat = CATS.includes(h.get("cat")) ? h.get("cat") : "start";
     state.type = TYPES.includes(h.get("type")) ? h.get("type") : null;
     return h.get("item");
   };
   const writeHash = () => {
     const h = new URLSearchParams();
-    if (state.cat !== "all") h.set("cat", state.cat);
+    if (state.cat !== "start") h.set("cat", state.cat);
     if (state.type) h.set("type", state.type);
     history.replaceState(null, "", h.toString() ? `#${h}` : location.pathname + location.search);
   };
@@ -97,21 +97,23 @@
     if (it.file) html += `${it.copy ? "" : `<span class="snippet">${esc(it.file)}</span>`}<a class="dl" href="${fileHref(it.file)}" download data-file="${esc(it.file)}" aria-label="Download ${esc(it.title)}">${ICON.down}</a>`;
     return html;
   };
+  // One compact row per item: what it is, one line about it, then save + copy. Click the row for details.
   const card = it => `
-    <article class="card" data-type="${esc(it.type)}" data-open="${esc(it.id)}" tabindex="0" role="button" aria-label="${esc(it.title)}: ${esc(it.desc)}">
-      <div class="card-top"><span class="type"><span class="dot"></span>${esc(it.type)}</span>${starBtn(it)}</div>
-      <h3>${esc(it.title)}</h3>
-      <p>${esc(it.desc)}</p>
-      ${it.copy || it.file ? `<div class="actions">${actionsFor(it)}</div>` : ""}
+    <article class="card row" data-type="${esc(it.type)}" data-open="${esc(it.id)}" tabindex="0" role="button" aria-label="${esc(it.title)}: ${esc(it.desc)}">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="row-main"><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p></div>
+      <span class="row-type">${esc(it.type)}</span>
+      <div class="row-actions">${starBtn(it)}${it.copy ? copyBtn(it.copy, it.id, it.title) : ""}${it.file ? `<a class="dl" href="${fileHref(it.file)}" download data-file="${esc(it.file)}" aria-label="Download ${esc(it.title)}">${ICON.down}</a>` : ""}</div>
     </article>`;
+  const list = items => `<div class="list">${items.map(card).join("")}</div>`;
 
   /* ---------- Tabs: two identical lists, the top one clipped to the active tab ---------- */
   const tabDefs = () => [
-    { id: "all", label: "All", n: D.items.length },
+    ...D.categories.map(c => ({ id: c.id, label: c.label, n: c.id === "start" ? null : D.items.filter(i => i.cats.includes(c.id)).length })),
     { id: "saved", label: "Saved", n: saved.size, icon: ICON.star },
-    ...D.categories.map(c => ({ id: c.id, label: c.label, n: D.items.filter(i => i.cats.includes(c.id)).length })),
+    { id: "all", label: "All", n: D.items.length },
   ];
-  const tabHTML = (t, live) => `<button class="tab" ${live ? `data-cat="${t.id}" aria-current="${state.cat === t.id && !state.q}"` : 'tabindex="-1"'}>${t.icon || ""}${esc(t.label)}<span class="n">${t.n}</span></button>`;
+  const tabHTML = (t, live) => `<button class="tab" ${live ? `data-cat="${t.id}" aria-current="${state.cat === t.id && !state.q}"` : 'tabindex="-1"'}>${t.icon || ""}${esc(t.label)}${t.n == null ? "" : `<span class="n">${t.n}</span>`}</button>`;
   const renderTabs = () => {
     const defs = tabDefs();
     $("#tabs").innerHTML = defs.map(t => tabHTML(t, true)).join("");
@@ -152,37 +154,61 @@
   let animateNext = false;
   const render = () => {
     renderTabs();
-    const home = state.cat === "all" && !state.q;
-    $("#path").hidden = !home;
     let html = "";
 
     if (state.q) {
       const found = D.items.filter(i => matches(i, state.q));
       html = `<div class="section-head"><h2>${found.length} result${found.length === 1 ? "" : "s"}</h2><p>for “${esc(state.q)}” · press <kbd>⌘K</kbd> to copy without the mouse</p></div>` +
-        (found.length ? `<div class="grid">${found.map(card).join("")}</div>`
+        (found.length ? list(found)
                       : `<div class="empty"><b>Nothing matches “${esc(state.q)}”</b>Try “animation”, “phone” or “figma”.</div>`);
-    } else if (home) {
-      html = D.categories.map(c => {
+    } else if (state.cat === "start") {
+      const setup = [
+        { t: "Get the kit", c: cloneText, id: "setup-clone" },
+        { t: "Run the installer", c: "bash ~/kraftier/install.sh", id: "setup-install" },
+        { t: "Check it worked, in any project", c: "/kraftier status", id: "setup-status" },
+      ];
+      const handy = D.items.filter(i => i.cats[0] === "start" && !D.path.some(p => p.copy === i.copy));
+      html = `
+        <section class="block">
+          <div class="section-head"><h2>New project? Six steps</h2><p><span id="pathProgress"></span> <button class="link-btn" id="pathReset" hidden>Start over</button></p></div>
+          <div class="progress" aria-hidden="true"><span id="pathBar"></span></div>
+          <ol id="pathList" class="steps"></ol>
+        </section>
+        <section class="block">
+          <div class="section-head"><h2>First time? Set up once</h2><p>Takes about two minutes.</p></div>
+          <ol class="steps">${setup.map((s, i) => `<li><span class="num" aria-hidden="true"><b>${i + 1}</b></span><div><span class="step">${esc(s.t)}</span><span class="what">${esc(s.c)}</span></div>${copyBtn(s.c, s.id, s.t)}</li>`).join("")}</ol>
+        </section>
+        ${handy.length ? `<section class="block"><div class="section-head"><h2>Handy extras</h2></div>${list(handy)}</section>` : ""}
+        <details class="explain">
+          <summary>New to this? How it all fits together</summary>
+          <dl class="idea">
+            <div><dt>Rules</dt><dd>The note you give a new teammate on day one. Claude follows them in every project.</dd></div>
+            <div><dt>Skills</dt><dd>Recipe cards for one job. Type <code>/name</code> to use one.</dd></div>
+            <div><dt>MCP servers</dt><dd>Plugs that connect Claude to other apps. Install once.</dd></div>
+            <div><dt>Libraries</dt><dd>Lego sets your project is built from. Install per project.</dd></div>
+          </dl>
+        </details>`;
+    } else if (state.cat === "all") {
+      html = D.categories.filter(c => c.id !== "start").map(c => {
         const items = D.items.filter(i => i.cats[0] === c.id).sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
-        return `<div class="group"><div class="section-head"><h2>${esc(c.label)}</h2><p>${esc(c.blurb)}</p></div>
-          <div class="grid">${items.map(card).join("")}</div></div>`;
+        return items.length ? `<section class="block"><div class="section-head"><h2>${esc(c.label)}</h2><p>${esc(c.blurb)}</p></div>${list(items)}</section>` : "";
       }).join("");
     } else if (state.cat === "saved") {
       const items = [...saved].map(id => byId[id]).filter(Boolean);
       const copyable = items.filter(i => i.copy);
       html = `<div class="section-head"><h2>Saved</h2><p>Your go-to items. They stay in this browser.</p></div>` +
         (items.length
-          ? `${copyable.length > 1 ? `<div class="bundle">${copyBtn(copyable.map(i => `# ${i.title}\n${i.copy}`).join("\n\n"), "saved-bundle", `all ${copyable.length} saved items`)}</div>` : ""}<div class="grid">${items.map(card).join("")}</div>`
+          ? `${copyable.length > 1 ? `<div class="bundle">${copyBtn(copyable.map(i => `# ${i.title}\n${i.copy}`).join("\n\n"), "saved-bundle", `all ${copyable.length} saved items`)}</div>` : ""}${list(items)}`
           : `<div class="empty">${ICON.star}<b>Nothing saved yet</b>Tap the star on anything you use a lot. It'll be waiting here for your next project.</div>`);
     } else {
       const c = D.categories.find(x => x.id === state.cat);
       const inCat = D.items.filter(i => i.cats.includes(c.id)).sort((a, b) =>
         (b.cats[0] === c.id) - (a.cats[0] === c.id) || ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
       const shown = state.type ? inCat.filter(i => i.type === state.type) : inCat;
-      html = `<div class="section-head"><h2>${esc(c.label)}</h2><p>${esc(c.blurb)}</p></div>${typeChips(inCat)}
-        <div class="grid">${shown.map(card).join("")}</div>`;
+      html = `<div class="section-head"><h2>${esc(c.label)}</h2><p>${esc(c.blurb)}</p></div>${typeChips(inCat)}${list(shown)}`;
     }
     $("#results").innerHTML = html;
+    if (state.cat === "start" && !state.q) renderPath();
 
     // Cards cascade in only when you switch views — never while typing.
     if (animateNext) { animateNext = false; enterCards(); }
@@ -211,7 +237,7 @@
   const updateProgress = () => {
     const n = pathDone.size, total = D.path.length;
     $("#pathBar").style.transform = `scaleX(${n / total})`;
-    $("#pathProgress").textContent = n === 0 ? "Six steps. Copy each one as you go." : n === total ? "All done. Go build something great." : `${n} of ${total} done`;
+    $("#pathProgress").textContent = n === 0 ? "Copy each one as you go." : n === total ? "All done. Go build something great." : `${n} of ${total} done`;
     $("#pathReset").hidden = n === 0;
   };
 
@@ -447,7 +473,7 @@
     const catLink = e.target.closest("[data-cat-link]");
     if (catLink) { e.preventDefault(); closeSheet(); goCat(catLink.dataset.catLink); return; }
     const home = e.target.closest("[data-home]");
-    if (home) { e.preventDefault(); goCat("all"); window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); return; }
+    if (home) { e.preventDefault(); goCat("start"); window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); return; }
     if (e.target.closest("#pathReset")) { pathDone.clear(); store.set("cc-path", []); renderPath(); return; }
 
     const c = e.target.closest("[data-open]");
@@ -480,6 +506,6 @@
 
   /* ---------- Start ---------- */
   const startItem = readHash();
-  renderPath(); render(); moveTabClip(true);
+  render(); moveTabClip(true);
   if (startItem) openItem(startItem);
 })();

@@ -3,7 +3,8 @@
    - Soft studio light and a soft shadow on an invisible floor, so it sits on any background.
    - Alive but quiet: breathes, blinks, flicks an ear, sways its tail, watches the cursor. Tap: a small hop.
    - Pauses off-screen or when the tab is hidden. Reduced motion: one still pose.
-   Use: <div data-kraftier-fox></div>  (size it with CSS; it fills the box) */
+   Use: <div data-kraftier-fox></div>  (size it with CSS; it fills the box)
+        <div data-kraftier-fox="portrait"></div>  → a still close-up of the face (used to make the icon) */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -98,7 +99,8 @@ function buildFox(paper) {
 }
 
 function mount(el) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  const portrait = el.dataset.kraftierFox === "portrait";
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power", preserveDrawingBuffer: portrait });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -125,6 +127,20 @@ function mount(el) {
   const F = buildFox(paper);
   F.fox.rotation.y = 0.95;                      // three-quarter view: body side-on, face turned to you
   scene.add(F.fox);
+
+  // Portrait: frame the face in close-up, slightly turned, no floor shadow.
+  if (portrait) {
+    floor.visible = false;
+    F.fox.children.forEach(c => { if (c !== F.head) c.visible = false; });   // head only: a clean icon
+    F.fox.rotation.y = 0.75;
+    scene.updateMatrixWorld(true);
+    const target = new THREE.Vector3(); F.head.getWorldPosition(target); target.y += 0.2;
+    const dir = new THREE.Vector3(); F.head.children[0].getWorldDirection(dir);
+    dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.38).normalize();
+    camera.fov = 30;
+    camera.position.copy(target).addScaledVector(dir, 2.05); camera.position.y += 0.18;
+    camera.lookAt(target);
+  }
 
   // ----- Motion -----
   const S = { t: 0, last: 0, raf: 0, visible: true,
@@ -167,9 +183,10 @@ function mount(el) {
     pose(dt); render();
     S.raf = S.visible && !document.hidden ? requestAnimationFrame(frame) : 0;
   };
-  const start = () => { if (!S.raf && !reduce.matches) { S.last = 0; S.raf = requestAnimationFrame(frame); } };
+  const start = () => { if (portrait) return; if (!S.raf && !reduce.matches) { S.last = 0; S.raf = requestAnimationFrame(frame); } };
   const stop = () => { cancelAnimationFrame(S.raf); S.raf = 0; };
 
+  if (portrait) { new ResizeObserver(() => { resize(); render(); }).observe(el); resize(); }
   const host = el.closest("[data-fox-host]") || el;
   host.addEventListener("pointermove", (e) => {
     const r = el.getBoundingClientRect();
@@ -184,9 +201,11 @@ function mount(el) {
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   reduce.addEventListener?.("change", () => (reduce.matches ? stop() : start()));
 
-  resize(); S.t = 1.2; pose(0.016); render();
+  resize(); S.t = 1.2; pose(0.016);
+  if (portrait) { S.look = [0, 0]; F.head.rotation.set(0, 0, 0); F.eyes.forEach(e => e.scale.set(1, 1, 1)); }
+  render();
   el.dataset.ready = "1";
-  start();
+  if (!portrait) start();
 }
 
 document.querySelectorAll("[data-kraftier-fox]").forEach((el) => { try { mount(el); } catch (err) { console.warn("Kraftier fox:", err); el.dataset.failed = "1"; } });

@@ -19,7 +19,7 @@ window.CC_DATA = {
   updated: "2026-12-10",
 
   categories: [
-    { id: "start",  label: "Start a project", blurb: "What to type on day one of a new project." },
+    { id: "start",  label: "Start here", blurb: "What to type on day one of a new project." },
     { id: "web",    label: "Web design",      blurb: "Websites, landing pages and app screens." },
     { id: "mobile", label: "Mobile",          blurb: "Phones: touch, gestures, haptics, native apps." },
     { id: "motion", label: "Animation",       blurb: "Making things move, and move well." },
@@ -104,6 +104,7 @@ window.CC_DATA = {
   ],
 
   changelog: [
+    ["2026-12-10", "Simpler: one category at a time, compact rows, Start here by default. Header icon is now the 3D fox's face."],
     ["2026-12-10", "Meet the fox: a 3D papercraft mascot that watches you, plus a flat fox-face icon. Brand page added."],
     ["2026-12-10", "Felt like an app: Saved items, ⌘K quick copy, project progress, toasts, sliding tabs, drag-to-close sheet. Anonymous stats on."],
     ["2026-12-10", "Turned the dashboard into a site: categories, search, guided start, downloads."],

@@ -65,12 +65,12 @@ svg{flex:none}
 .link-btn{border:0; background:none; color:var(--accent); font-weight:600; font-size:13.5px; padding:2px 4px; margin-left:6px}
 
 /* ── Hero ─────────────────────────────────────────── */
-.hero{padding:40px 0 22px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:24px; align-items:center}
-.hero-fox{position:relative; aspect-ratio:1; width:100%; max-width:420px; justify-self:end; cursor:pointer}
+.hero{padding:18px 0 6px; display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:24px; align-items:center}
+.hero-fox{position:relative; width:260px; height:240px; justify-self:end; cursor:pointer}
 .hero-fox canvas{opacity:0; transition:opacity .5s ease}
 .hero-fox[data-ready] canvas{opacity:1}
-h1{font-size:clamp(30px, 5.2vw, 48px); line-height:1.06; letter-spacing:-.035em; margin:0 0 12px; max-width:16ch; text-wrap:balance}
-.lede{color:var(--muted); font-size:17px; margin:0 0 26px; max-width:56ch; text-wrap:pretty}
+h1{font-size:clamp(28px, 4.4vw, 42px); line-height:1.06; letter-spacing:-.035em; margin:0 0 8px; text-wrap:balance}
+.lede{color:var(--muted); font-size:16px; margin:0 0 18px; max-width:56ch; text-wrap:pretty}
 .search{display:flex; align-items:center; gap:10px; max-width:620px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:0 14px; box-shadow:var(--shadow); transition:border-color .15s ease, box-shadow .2s ease}
 .search:focus-within{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft), var(--shadow)}
 .search svg{width:18px; height:18px; fill:none; stroke:var(--faint); stroke-width:1.8; stroke-linecap:round}
@@ -93,15 +93,15 @@ h1{font-size:clamp(30px, 5.2vw, 48px); line-height:1.06; letter-spacing:-.035em;
 
 /* ── Section heads ────────────────────────────────── */
 .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:28px 0 14px}
-.section-head h2, .about h2{font-size:20px; letter-spacing:-.02em; margin:0}
+.section-head h2{font-size:20px; letter-spacing:-.02em; margin:0}
 .section-head p{margin:0; color:var(--muted); font-size:14px}
 
 /* ── Guided path ──────────────────────────────────── */
 .progress{height:4px; background:var(--line); border-radius:99px; overflow:hidden; margin:-4px 0 14px}
 .progress span{display:block; height:100%; background:var(--ok); border-radius:inherit; transform-origin:left; transform:scaleX(0); transition:transform .5s var(--ease-out)}
-.path ol{list-style:none; margin:0; padding:0; display:grid; gap:8px}
-.path li{display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:12px 12px 12px 14px; transition:border-color .2s ease, background-color .2s ease}
-.path li.done{border-color:color-mix(in srgb, var(--ok) 35%, var(--line))}
+.steps{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.steps li{display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:9px 10px 9px 12px; transition:border-color .2s ease, background-color .2s ease}
+.steps li.done{border-color:color-mix(in srgb, var(--ok) 35%, var(--line))}
 .num{position:relative; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); font:600 13px var(--mono); transition:background-color .25s ease, color .25s ease}
 .num > *{grid-area:1/1; transition:opacity .2s ease, transform .25s var(--ease-out), filter .2s ease}
 .num svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:scale(.6); filter:blur(2px)}
@@ -109,9 +109,9 @@ li.done .num{background:var(--ok-soft); color:var(--ok)}
 li.done .num svg{opacity:1; transform:none; filter:none}
 li.done .num b{opacity:0; transform:scale(.6); filter:blur(2px)}
 .num b{font-weight:600}
-.path .step{font-weight:600; font-size:15px}
-.path .what{display:block; font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.path .note{display:block; color:var(--faint); font-size:13px}
+.steps .step{font-weight:600; font-size:15px}
+.steps .what{display:block; font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.steps .note{display:none}
 
 /* ── Filters ──────────────────────────────────────── */
 .filters{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px}
@@ -121,7 +121,7 @@ li.done .num b{opacity:0; transform:scale(.6); filter:blur(2px)}
 
 /* ── Cards ────────────────────────────────────────── */
 .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap:12px}
-.grid > *, .path li > div{min-width:0}
+.grid > *, .steps li > div, .row-main{min-width:0}
 .card{position:relative; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; cursor:pointer;
   transition:border-color .2s ease, box-shadow .25s ease, transform .25s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
@@ -161,23 +161,37 @@ li.done .num b{opacity:0; transform:scale(.6); filter:blur(2px)}
 [data-type="Prompt"]{--tc:var(--t-prompt)} [data-type="Command"]{--tc:var(--t-command)} [data-type="Skill"]{--tc:var(--t-skill)}
 [data-type="Library"]{--tc:var(--t-library)} [data-type="Dev tool"]{--tc:var(--t-devtool)} [data-type="MCP"]{--tc:var(--t-mcp)} [data-type="File"]{--tc:var(--t-file)}
 
-.group + .group{margin-top:8px}
+.block + .block, .block + .explain{margin-top:10px}
+
+/* ── Compact rows ─────────────────────────────────── */
+.list{display:grid; gap:6px}
+.row{display:grid; grid-template-columns:8px minmax(0,1fr) auto auto; gap:14px; align-items:center; padding:9px 10px 9px 14px; border-radius:12px}
+.row .dot{width:8px; height:8px}
+.row h3{margin:0; font-size:15px; letter-spacing:-.01em}
+.row p{margin:1px 0 0; font-size:13.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.row-type{font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--tc)}
+.row-actions{display:flex; gap:6px; align-items:center}
+.row .star{margin:0}
+@media (hover:hover) and (pointer:fine){ .row:hover{transform:none; box-shadow:none; border-color:var(--line-strong); background:color-mix(in srgb, var(--panel) 70%, var(--code))} }
+.row:active{transform:scale(.995)}
+
+/* ── "How it fits together" (folded away) ─────────── */
+.explain{margin-top:10px; border:1px dashed var(--line-strong); border-radius:12px; padding:0 14px}
+.explain summary{cursor:pointer; padding:12px 0; font-weight:600; font-size:14.5px; color:var(--muted); list-style:none}
+.explain summary::-webkit-details-marker{display:none}
+.explain summary::before{content:"+"; display:inline-block; width:18px; color:var(--accent); font-weight:700}
+.explain[open] summary::before{content:"–"}
+.explain .idea{margin:0 0 14px}
 .empty{padding:40px 24px; text-align:center; color:var(--muted); border:1px dashed var(--line-strong); border-radius:var(--r)}
 .empty b{display:block; color:var(--ink); font-size:16px; margin-bottom:4px}
 .empty svg{width:28px; height:28px; fill:none; stroke:var(--star); stroke-width:1.5; margin-bottom:8px}
 .bundle{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px}
 
 /* ── About / setup ────────────────────────────────── */
-.about{margin:72px 0 0; padding:32px 0 0; border-top:1px solid var(--line)}
-.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px}
-.idea{margin:14px 0 0; display:grid; gap:12px}
+.idea{display:grid; gap:10px}
 .idea div{display:grid; grid-template-columns:110px 1fr; gap:12px}
 .idea dt{font-weight:600}
 .idea dd{margin:0; color:var(--muted); font-size:14.5px}
-.setup{margin:14px 0 0; padding-left:20px; display:grid; gap:14px}
-.setup li span{font-size:14.5px}
-.code{display:flex; gap:8px; align-items:center; margin-top:6px; background:var(--code); border-radius:10px; padding:6px 6px 6px 12px}
-.code code{flex:1; min-width:0; overflow-x:auto; white-space:nowrap; font-size:12.5px}
 
 /* ── Footer ───────────────────────────────────────── */
 .foot{padding-top:40px; padding-bottom:max(64px, env(safe-area-inset-bottom)); font-size:13.5px; color:var(--muted)}
@@ -244,13 +258,17 @@ dialog[open]::backdrop{background:rgba(20,15,10,.32)}
   .hide-sm{display:none}
   .btn.quick{padding:0; width:38px; justify-content:center; font-size:0; gap:0}
   .btn.quick svg{width:17px; height:17px}
-  .hero{padding:12px 0 18px; grid-template-columns:minmax(0,1fr); gap:0}
-  .hero-fox{order:-1; max-width:none; height:230px; aspect-ratio:auto; margin:0 -16px -6px}
+  .hero{padding:4px 0 6px; grid-template-columns:minmax(0,1fr); gap:0}
+  .hero-fox{order:-1; width:auto; height:170px; justify-self:stretch; margin:0 -16px -10px}
   .tabs{margin:0 -16px 6px; padding:10px 16px; top:58px}
   .grid{grid-template-columns:minmax(0, 1fr)}
-  .path li{grid-template-columns:28px minmax(0,1fr) auto; gap:10px; padding:10px}
-  .path .note{display:none}
-  .about-grid{grid-template-columns:1fr; gap:32px}
+  .steps li{grid-template-columns:28px minmax(0,1fr) auto; gap:10px; padding:9px}
+  .steps .note{display:none}
+  .filters{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -16px 12px; padding:0 16px}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .row{grid-template-columns:8px minmax(0,1fr) auto; gap:10px; padding:9px 8px 9px 12px}
+  .row-type{display:none}
   .idea div{grid-template-columns:1fr; gap:2px}
   #palette{margin-top:12px}
 

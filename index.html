@@ -9,14 +9,15 @@
 <meta property="og:description" content="Copy what you need for your next design project: prompts, commands, skills and tools for Claude Code.">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="brand/kraftier-mark.svg?v=9806e50" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=9806e50">
+<link rel="icon" href="brand/fox-face-96.png?v=2612102321" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png?v=2612102321">
+<link rel="stylesheet" href="assets/style.css?v=2612102321">
 </head>
 <body>
 <a class="skip" href="#results">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#" data-home><img class="mark" src="brand/kraftier-mark.svg?v=9806e50" alt="">Kraftier</a>
+  <a class="brand" href="#" data-home><img class="mark" src="brand/fox-face-96.png?v=2612102321" alt="">Kraftier</a>
   <div class="top-actions">
     <button class="btn ghost quick" id="openPalette" aria-label="Quick copy (Command K)">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
@@ -30,8 +31,8 @@
 <main class="wrap">
   <section class="hero" data-fox-host>
     <div class="hero-text">
-    <h1>Copy what you need for your next project.</h1>
-    <p class="lede">Prompts, commands and tools that make Claude Code a better design partner. Pick a category, save your favourites, copy in one tap.</p>
+    <h1>Copy what you need, fast.</h1>
+    <p class="lede">Prompts, commands and tools that make Claude Code a better design partner. Pick a tab, copy in one tap.</p>
     <label class="search">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
       <input id="q" type="search" placeholder="Search prompts, tools, commands…" autocomplete="off" spellcheck="false" aria-label="Search">
@@ -48,38 +49,9 @@
     </div>
   </nav>
 
-  <section id="path" class="path" hidden>
-    <div class="section-head">
-      <h2>Starting a new project?</h2>
-      <p><span id="pathProgress">Six steps. Copy each one as you go.</span> <button class="link-btn" id="pathReset" hidden>Start over</button></p>
-    </div>
-    <div class="progress" aria-hidden="true"><span id="pathBar"></span></div>
-    <ol id="pathList"></ol>
-  </section>
 
   <section id="results" class="results" aria-live="polite"></section>
 
-  <section class="about">
-    <div class="about-grid">
-      <div>
-        <h2>How it fits together</h2>
-        <dl class="idea">
-          <div><dt>Rules</dt><dd>The note you give a new teammate on day one. Claude follows them in every project.</dd></div>
-          <div><dt>Skills</dt><dd>Recipe cards. Type <code>/name</code> to use one.</dd></div>
-          <div><dt>MCP servers</dt><dd>Plugs that connect Claude to other apps. Install once.</dd></div>
-          <div><dt>Libraries</dt><dd>Lego sets your project is built from. Install per project.</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h2>Set it up</h2>
-        <ol class="setup">
-          <li><span>Download the kit, or clone it:</span><div class="code"><code id="cloneCmd"></code><button class="copy" data-copy-from="cloneCmd" data-id="setup-clone" data-label="Clone command"><span class="ic" aria-hidden="true"></span><span class="lbl">Copy</span></button></div></li>
-          <li><span>Run the installer:</span><div class="code"><code>bash ~/kraftier/install.sh</code><button class="copy" data-copy="bash ~/kraftier/install.sh" data-id="setup-install" data-label="Install command"><span class="ic" aria-hidden="true"></span><span class="lbl">Copy</span></button></div></li>
-          <li><span>In any project, type:</span><div class="code"><code>/kraftier status</code><button class="copy" data-copy="/kraftier status" data-id="setup-status" data-label="/kraftier status"><span class="ic" aria-hidden="true"></span><span class="lbl">Copy</span></button></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="foot wrap">
@@ -113,9 +85,9 @@
 
 <div class="toast-region" aria-live="polite" aria-atomic="true"><div class="toast" id="toast" role="status"><span class="toast-ic" aria-hidden="true"></span><span id="toastText"></span></div></div>
 
-<script type="module" src="assets/fox.js?v=9806e50"></script>
-<script src="assets/config.js?v=9806e50"></script>
-<script src="assets/data.js?v=9806e50"></script>
-<script src="assets/app.js?v=9806e50"></script>
+<script type="module" src="assets/fox.js?v=2612102321"></script>
+<script src="assets/config.js?v=2612102321"></script>
+<script src="assets/data.js?v=2612102321"></script>
+<script src="assets/app.js?v=2612102321"></script>
 </body>
 </html>
