@@ -16,7 +16,7 @@
 <a class="skip" href="#results">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#" data-home data-mark-host><canvas class="mark" data-kraftier-mark data-interactive aria-hidden="true"></canvas>Kraftier</a>
+  <a class="brand" href="#" data-home><img class="mark" src="brand/kraftier-mark.svg" alt="">Kraftier</a>
   <div class="top-actions">
     <button class="btn ghost quick" id="openPalette" aria-label="Quick copy (Command K)">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
@@ -28,8 +28,8 @@
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <a class="hero-mark" href="brand.html" data-mark-host aria-label="About the Kraftier mark"><canvas data-kraftier-mark data-interactive data-idle aria-hidden="true"></canvas></a>
+  <section class="hero" data-fox-host>
+    <div class="hero-text">
     <h1>Copy what you need for your next project.</h1>
     <p class="lede">Prompts, commands and tools that make Claude Code a better design partner. Pick a category, save your favourites, copy in one tap.</p>
     <label class="search">
@@ -37,6 +37,8 @@
       <input id="q" type="search" placeholder="Search prompts, tools, commands…" autocomplete="off" spellcheck="false" aria-label="Search">
       <kbd aria-hidden="true">/</kbd>
     </label>
+    </div>
+    <div class="hero-fox" data-kraftier-fox role="img" aria-label="Kraftier's mascot: a papercraft fox"></div>
   </section>
 
   <nav class="tabs" aria-label="Categories">
@@ -111,7 +113,7 @@
 
 <div class="toast-region" aria-live="polite" aria-atomic="true"><div class="toast" id="toast" role="status"><span class="toast-ic" aria-hidden="true"></span><span id="toastText"></span></div></div>
 
-<script src="assets/mark.js"></script>
+<script type="module" src="assets/fox.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>

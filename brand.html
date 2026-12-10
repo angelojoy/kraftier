@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kraftier brand</title>
-<meta name="description" content="The Kraftier mark: an origami crane, folded from one sheet of two-sided paper.">
+<meta name="description" content="Meet the Kraftier fox: a papercraft mascot, folded from flat facets of paper.">
 <link rel="icon" href="brand/kraftier-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .stage{position:relative; display:grid; place-items:center; margin:28px 0 0; aspect-ratio:16/9; border-radius:24px; background:var(--panel); border:1px solid var(--line); overflow:hidden}
   .stage::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(60% 60% at 50% 45%, transparent 55%, color-mix(in srgb, var(--bg) 60%, transparent))}
-  .stage .mark-hero{width:min(42vmin, 300px); height:min(42vmin, 300px)}
+  .stage .fox-stage{position:absolute; inset:0; cursor:pointer}
   .h-touch{display:none} @media (hover:none){ .h-mouse{display:none} .h-touch{display:inline} }
   .stage .hint{position:absolute; bottom:16px; left:0; right:0; text-align:center; font-size:13px; color:var(--faint)}
   .lockups{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
@@ -35,63 +35,63 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./" data-mark-host><canvas class="mark" data-kraftier-mark data-interactive aria-hidden="true"></canvas>Kraftier</a>
+  <a class="brand" href="./"><img class="mark" src="brand/kraftier-mark.svg" alt="">Kraftier</a>
   <div class="top-actions"><a class="btn ghost" href="./">Back to the library</a></div>
 </header>
 
 <main class="wrap">
   <section class="hero" style="padding-bottom:0">
-    <h1>Folded, not drawn.</h1>
-    <p class="lede">The Kraftier mark is an origami crane: one sheet of paper, every fold made on purpose. That is how good work gets made.</p>
+    <h1>Meet the crafty fox.</h1>
+    <p class="lede">Kraftier's mascot is a fox folded from paper. Foxes are crafty; paper is craft. Every facet is placed by hand, the way good work gets made.</p>
   </section>
 
-  <div class="stage" data-mark-host>
-    <canvas class="mark-hero" data-kraftier-mark data-interactive data-idle aria-label="The Kraftier mark, animated"></canvas>
-    <span class="hint"><span class="h-mouse">Move your pointer over it</span><span class="h-touch">Touch and hold it</span></span>
+  <div class="stage" data-fox-host>
+    <div class="fox-stage" data-kraftier-fox role="img" aria-label="The Kraftier fox, animated"></div>
+    <span class="hint"><span class="h-mouse">Move your pointer: it watches you. Click it to make it hop.</span><span class="h-touch">Tap it to make it hop.</span></span>
   </div>
 
   <div class="section-head"><h2>Why it looks like this</h2></div>
-  <p class="why"><b>A crane, seen from above</b>, wings open. Origami is craft in its plainest form: no glue, no cuts, just decisions, one fold at a time. <b>Two-sided paper</b>: terracotta outside, cream inside. You see the cream only where a fold turns the paper over, so the colour tells you how it was made. <b>Real light</b>: every facet is a flat plane at its own angle, lit live, so as the wings slowly breathe each fold catches the light differently. Hover and the wings lift toward you. A faint fibre grain keeps it feeling like paper, not a gradient. It sits still when your device asks for reduced motion.</p>
+  <p class="why"><b>A fox, because foxes are crafty.</b> It's a small joke inside the name. <b>Folded from paper</b>: every part is a low-poly shape with flat facets and a matte paper grain, and nothing is perfectly regular, so it feels made by hand rather than by machine. <b>Two colours</b>: terracotta and cream, the same as the rest of Kraftier, with dark paper "socks". <b>Quietly alive</b>: it breathes, blinks, flicks an ear and sways its tail, and turns its head to watch you. It's built in real 3D with soft studio light, and it stays still when your device asks for reduced motion.</p>
 
-  <div class="section-head"><h2>Lockups</h2><p>Mark + wordmark, light and dark.</p></div>
+  <div class="section-head"><h2>The icon</h2><p>The fox's face, flat, for small places: the browser tab, the header, docs.</p></div>
   <div class="lockups">
-    <div class="lock light" data-mark-host><canvas class="mark" data-kraftier-mark data-interactive aria-hidden="true"></canvas><b>Kraftier</b></div>
-    <div class="lock dark" data-mark-host><canvas class="mark" data-kraftier-mark data-interactive aria-hidden="true"></canvas><b>Kraftier</b></div>
+    <div class="lock light"><img class="mark" src="brand/kraftier-mark.svg" alt=""><b>Kraftier</b></div>
+    <div class="lock dark"><img class="mark" src="brand/kraftier-mark.svg" alt=""><b>Kraftier</b></div>
   </div>
 
   <div class="section-head"><h2>Colour</h2><p>Tap a value to copy it.</p></div>
   <div class="swatches">
-    <div class="sw"><i style="background:#efe6d8"></i><div>Washi cream <button class="copy" data-copy="#efe6d8" data-id="brand-color-cream" data-label="#efe6d8"><span class="ic" aria-hidden="true"></span><span class="lbl">#efe6d8</span></button></div></div>
+    <div class="sw"><i style="background:#f3e9da"></i><div>Cream <button class="copy" data-copy="#f3e9da" data-id="brand-color-cream" data-label="#f3e9da"><span class="ic" aria-hidden="true"></span><span class="lbl">#f3e9da</span></button></div></div>
     <div class="sw"><i style="background:#d4552b"></i><div>Terracotta <button class="copy" data-copy="#d4552b" data-id="brand-color-main" data-label="#d4552b"><span class="ic" aria-hidden="true"></span><span class="lbl">#d4552b</span></button></div></div>
-    <div class="sw"><i style="background:#9a3f22"></i><div>Fold shadow <button class="copy" data-copy="#9a3f22" data-id="brand-color-shadow" data-label="#9a3f22"><span class="ic" aria-hidden="true"></span><span class="lbl">#9a3f22</span></button></div></div>
-    <div class="sw"><i style="background:#1d1b18"></i><div>Ink <button class="copy" data-copy="#1d1b18" data-id="brand-color-ink" data-label="#1d1b18"><span class="ic" aria-hidden="true"></span><span class="lbl">#1d1b18</span></button></div></div>
+    <div class="sw"><i style="background:#b9461f"></i><div>Deep fold <button class="copy" data-copy="#b9461f" data-id="brand-color-deep" data-label="#b9461f"><span class="ic" aria-hidden="true"></span><span class="lbl">#b9461f</span></button></div></div>
+    <div class="sw"><i style="background:#2a1d18"></i><div>Socks <button class="copy" data-copy="#2a1d18" data-id="brand-color-socks" data-label="#2a1d18"><span class="ic" aria-hidden="true"></span><span class="lbl">#2a1d18</span></button></div></div>
   </div>
 
   <div class="section-head"><h2>Use it well</h2></div>
   <div class="rules">
     <div><h3>Do</h3><ul>
       <li>Give it room: clear space of half the mark's width on every side.</li>
-      <li>Use the live version once per page, at a size where the light reads (64px or more).</li>
-      <li>Use the flat SVG for favicons, docs and anything printed.</li>
+      <li>Use the 3D fox once per page, big enough to see its face (200px or more).</li>
+      <li>Use the flat fox face for favicons, small UI, docs and anything printed.</li>
     </ul></div>
     <div><h3>Don't</h3><ul>
       <li>Recolour it, add glows or gradients, or put it on busy photos.</li>
-      <li>Rotate it, stretch it, or swap the two paper colours: cream is always the inside of a fold.</li>
-      <li>Animate more than one mark on the same screen.</li>
+      <li>Stretch it, recolour it, or give it new expressions with filters: its personality comes from the folds.</li>
+      <li>Put more than one moving fox on the same screen.</li>
     </ul></div>
   </div>
 
   <div class="section-head"><h2>Download</h2></div>
   <div class="bundle">
-    <a class="btn" href="brand/kraftier-mark.svg" download>Mark (SVG)</a>
-    <a class="btn" href="assets/mark.js" download>Live mark (JS)</a>
+    <a class="btn" href="brand/kraftier-mark.svg" download>Fox face (SVG)</a>
+    <a class="btn" href="assets/fox.js" download>3D fox (JS)</a>
   </div>
 </main>
 
 <footer class="foot wrap"><p class="muted">Kraftier is MIT licensed. <a href="./">Back to the library</a></p></footer>
 
 <div class="toast-region" aria-live="polite"><div class="toast" id="toast" role="status"><span class="toast-ic" aria-hidden="true"></span><span id="toastText"></span></div></div>
-<script src="assets/mark.js"></script>
+<script type="module" src="assets/fox.js"></script>
 <script>
   // Small copy helper for the colour chips (the library page has the full version).
   const tick = '<svg viewBox="0 0 16 16"><path d="m3 8.5 3 3 7-7"/></svg>';

@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 2 2" width="512" height="512"><title>Kraftier</title><g stroke-linejoin="round"><polygon points="-0.019,0.345 0.073,0.426 0.125,0.730" fill="#c3532e" stroke="#c3532e" stroke-width=".008"/><polygon points="0.073,0.426 0.133,0.319 0.125,0.730" fill="#923e23" stroke="#923e23" stroke-width=".008"/><polygon points="-0.028,-0.161 0.023,0.133 -0.961,-0.370" fill="#e05f35" stroke="#e05f35" stroke-width=".008"/><polygon points="0.023,0.133 -0.442,0.040 -0.961,-0.370" fill="#e8dcc9" stroke="#e8dcc9" stroke-width=".008"/><polygon points="0.023,0.133 0.041,0.237 -0.442,0.040" fill="#c9bfae" stroke="#c9bfae" stroke-width=".008"/><polygon points="-0.028,-0.161 0.023,0.133 0.783,-0.669" fill="#e66237" stroke="#e66237" stroke-width=".008"/><polygon points="0.023,0.133 0.430,-0.110 0.783,-0.669" fill="#c7bdac" stroke="#c7bdac" stroke-width=".008"/><polygon points="0.023,0.133 0.041,0.237 0.430,-0.110" fill="#aaa192" stroke="#aaa192" stroke-width=".008"/><polygon points="-0.044,-0.256 -0.109,0.106 0.073,0.426" fill="#d15932" stroke="#d15932" stroke-width=".008"/><polygon points="-0.044,-0.256 0.073,0.426 0.138,0.064" fill="#a34527" stroke="#a34527" stroke-width=".008"/><polygon points="-0.088,-0.170 -0.044,-0.256 -0.106,-0.733" fill="#ca5630" stroke="#ca5630" stroke-width=".008"/><polygon points="-0.044,-0.256 0.026,-0.190 -0.106,-0.733" fill="#974024" stroke="#974024" stroke-width=".008"/><polygon points="-0.115,-0.605 -0.051,-0.625 -0.106,-0.733" fill="#f8ebd6" stroke="#f8ebd6" stroke-width=".008"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 2 2" width="512" height="512">
+  <title>Kraftier</title>
+  <g stroke-linejoin="round" stroke-width=".012">
+    <!-- ears -->
+    <polygon points="-0.80,-0.92 -0.20,-0.48 -0.80,-0.10" fill="#c64d26" stroke="#c64d26"/>
+    <polygon points="-0.68,-0.66 -0.40,-0.45 -0.68,-0.28" fill="#f3e9da" stroke="#f3e9da"/>
+    <polygon points="0.80,-0.92 0.20,-0.48 0.80,-0.10" fill="#b2441f" stroke="#b2441f"/>
+    <polygon points="0.68,-0.66 0.40,-0.45 0.68,-0.28" fill="#dfd2bf" stroke="#dfd2bf"/>
+    <!-- head, folded into facets -->
+    <polygon points="-0.40,-0.52 0.40,-0.52 0,0.16" fill="#df6033" stroke="#df6033"/>
+    <polygon points="-0.40,-0.52 0,0.16 -0.86,-0.10" fill="#d4552b" stroke="#d4552b"/>
+    <polygon points="0.40,-0.52 0.86,-0.10 0,0.16" fill="#b94920" stroke="#b94920"/>
+    <!-- cream lower face -->
+    <polygon points="-0.86,-0.10 0,0.16 0,0.66 -0.46,0.34" fill="#f3e9da" stroke="#f3e9da"/>
+    <polygon points="0.86,-0.10 0,0.16 0,0.66 0.46,0.34" fill="#ddd0bc" stroke="#ddd0bc"/>
+    <!-- nose -->
+    <polygon points="-0.10,0.50 0.10,0.50 0,0.64" fill="#2a1d18" stroke="#2a1d18"/>
+  </g>
+  <!-- eyes -->
+  <circle cx="-0.28" cy="-0.10" r="0.085" fill="#17110f"/>
+  <circle cx="0.28" cy="-0.10" r="0.085" fill="#17110f"/>
+  <circle cx="-0.305" cy="-0.13" r="0.024" fill="#fff"/>
+  <circle cx="0.255" cy="-0.13" r="0.024" fill="#fff"/>
+</svg>

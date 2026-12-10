@@ -1,4 +1,4 @@
-<img src="brand/kraftier-mark.svg" width="72" alt="Kraftier mark: an origami crane">
+<img src="brand/kraftier-mark.svg" width="72" alt="Kraftier: a papercraft fox">
 
 # Kraftier
 

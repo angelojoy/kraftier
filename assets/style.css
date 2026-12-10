@@ -46,11 +46,7 @@ svg{flex:none}
 .top{position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:12px 24px; padding-top:max(12px, env(safe-area-inset-top)); background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid transparent; transition:border-color .2s ease}
 .top.scrolled{border-bottom-color:var(--line)}
 .brand{display:flex; align-items:center; gap:9px; font-weight:700; font-size:17px; letter-spacing:-.02em; text-decoration:none}
-.mark{display:block; width:24px; height:24px; flex:none}
-.mark-svg svg{display:block; width:100%; height:100%}
-.hero-mark{display:block; width:64px; height:64px; margin:0 0 22px -6px; border-radius:16px}
-.hero-mark canvas, .hero-mark .mark-svg{display:block; width:100%; height:100%}
-@media (max-width:720px){ .hero-mark{width:52px; height:52px; margin-bottom:16px} }
+.mark{display:block; width:26px; height:26px; flex:none}
 .top-actions{display:flex; gap:8px; align-items:center}
 
 /* ── Buttons (shared press feel) ──────────────────── */
@@ -69,7 +65,10 @@ svg{flex:none}
 .link-btn{border:0; background:none; color:var(--accent); font-weight:600; font-size:13.5px; padding:2px 4px; margin-left:6px}
 
 /* ── Hero ─────────────────────────────────────────── */
-.hero{padding:52px 0 26px}
+.hero{padding:40px 0 22px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:24px; align-items:center}
+.hero-fox{position:relative; aspect-ratio:1; width:100%; max-width:420px; justify-self:end; cursor:pointer}
+.hero-fox canvas{opacity:0; transition:opacity .5s ease}
+.hero-fox[data-ready] canvas{opacity:1}
 h1{font-size:clamp(30px, 5.2vw, 48px); line-height:1.06; letter-spacing:-.035em; margin:0 0 12px; max-width:16ch; text-wrap:balance}
 .lede{color:var(--muted); font-size:17px; margin:0 0 26px; max-width:56ch; text-wrap:pretty}
 .search{display:flex; align-items:center; gap:10px; max-width:620px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:0 14px; box-shadow:var(--shadow); transition:border-color .15s ease, box-shadow .2s ease}
@@ -245,7 +244,8 @@ dialog[open]::backdrop{background:rgba(20,15,10,.32)}
   .hide-sm{display:none}
   .btn.quick{padding:0; width:38px; justify-content:center; font-size:0; gap:0}
   .btn.quick svg{width:17px; height:17px}
-  .hero{padding:28px 0 18px}
+  .hero{padding:12px 0 18px; grid-template-columns:minmax(0,1fr); gap:0}
+  .hero-fox{order:-1; max-width:none; height:230px; aspect-ratio:auto; margin:0 -16px -6px}
   .tabs{margin:0 -16px 6px; padding:10px 16px; top:58px}
   .grid{grid-template-columns:minmax(0, 1fr)}
   .path li{grid-template-columns:28px minmax(0,1fr) auto; gap:10px; padding:10px}

@@ -104,7 +104,7 @@ window.CC_DATA = {
   ],
 
   changelog: [
-    ["2026-12-10", "New mark: an origami crane in two-sided paper, rendered live with a shader. Brand page added."],
+    ["2026-12-10", "Meet the fox: a 3D papercraft mascot that watches you, plus a flat fox-face icon. Brand page added."],
     ["2026-12-10", "Felt like an app: Saved items, ⌘K quick copy, project progress, toasts, sliding tabs, drag-to-close sheet. Anonymous stats on."],
     ["2026-12-10", "Turned the dashboard into a site: categories, search, guided start, downloads."],
     ["2026-12-10", "Made it public-ready: plain-language docs, a page per tool, installer, license."],
