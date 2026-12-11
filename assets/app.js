@@ -187,6 +187,7 @@
             <div><dt>MCP servers</dt><dd>Plugs that connect Claude to other apps. Install once.</dd></div>
             <div><dt>Libraries</dt><dd>Lego sets your project is built from. Install per project.</dd></div>
           </dl>
+          <p class="explain-more"><a href="guide.html">Read the full guide: what it is, how to use it, every command →</a></p>
         </details>`;
     } else if (state.cat === "all") {
       html = D.categories.filter(c => c.id !== "start").map(c => {

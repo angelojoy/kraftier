@@ -52,7 +52,8 @@ svg{flex:none}
 /* ── Buttons (shared press feel) ──────────────────── */
 .btn, .copy, .dl, .chip, .tab, .star, .close, .link-btn, .pitem{font:inherit; cursor:pointer; user-select:none; -webkit-user-select:none;
   transition:background-color .15s ease, color .15s ease, border-color .15s ease, transform .16s var(--ease-out)}
-.btn{display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:10px; font-size:14px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:transparent; color:var(--ink); min-height:38px}
+.lbl-short{display:none}
+.btn{white-space:nowrap; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:10px; font-size:14px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:transparent; color:var(--ink); min-height:38px}
 .btn svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round}
 .btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .btn.ghost{color:var(--muted)}
@@ -181,7 +182,10 @@ li.done .num b{opacity:0; transform:scale(.6); filter:blur(2px)}
 .explain summary::-webkit-details-marker{display:none}
 .explain summary::before{content:"+"; display:inline-block; width:18px; color:var(--accent); font-weight:700}
 .explain[open] summary::before{content:"–"}
-.explain .idea{margin:0 0 14px}
+.explain .idea{margin:0 0 10px}
+.explain-more{margin:0 0 14px; font-size:14px}
+.explain-more a{color:var(--accent); font-weight:600; text-decoration:none}
+.explain-more a:hover{text-decoration:underline}
 .empty{padding:40px 24px; text-align:center; color:var(--muted); border:1px dashed var(--line-strong); border-radius:var(--r)}
 .empty b{display:block; color:var(--ink); font-size:16px; margin-bottom:4px}
 .empty svg{width:28px; height:28px; fill:none; stroke:var(--star); stroke-width:1.5; margin-bottom:8px}
@@ -256,6 +260,8 @@ dialog[open]::backdrop{background:rgba(20,15,10,.32)}
   .wrap{padding:0 16px}
   .top{padding:10px 16px}
   .hide-sm{display:none}
+  .lbl-long{display:none} .lbl-short{display:inline}
+  .top-actions{gap:6px} .top .btn{padding:8px 12px}
   .btn.quick{padding:0; width:38px; justify-content:center; font-size:0; gap:0}
   .btn.quick svg{width:17px; height:17px}
   .hero{padding:4px 0 6px; grid-template-columns:minmax(0,1fr); gap:0}

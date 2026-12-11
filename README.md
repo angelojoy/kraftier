@@ -4,7 +4,7 @@
 
 **A starter kit that makes Claude Code a better design partner.** It gives Claude a set of rules, picks the right tool for each job, and remembers what you learn.
 
-👉 **[Open the site](https://angelojoy.github.io/kraftier/)**: browse by Web, Mobile, Animation and more, then copy what you need.
+👉 **[Open the site](https://angelojoy.github.io/kraftier/)** · 📖 **[How it works](https://angelojoy.github.io/kraftier/guide.html)**: browse by Web, Mobile, Animation and more, then copy what you need.
 
 - ⭐ **Save** what you use a lot. It waits in the *Saved* tab (in your browser).
 - ⌘K **Quick copy**: type a few letters, press Enter, done.

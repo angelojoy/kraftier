@@ -104,6 +104,7 @@ window.CC_DATA = {
   ],
 
   changelog: [
+    ["2026-12-11", "New How it works page: the whole story in plain words, with a jump-to menu and copy buttons."],
     ["2026-12-10", "Simpler: one category at a time, compact rows, Start here by default. Header icon is now the 3D fox's face."],
     ["2026-12-10", "Meet the fox: a 3D papercraft mascot that watches you, plus a flat fox-face icon. Brand page added."],
     ["2026-12-10", "Felt like an app: Saved items, ⌘K quick copy, project progress, toasts, sliding tabs, drag-to-close sheet. Anonymous stats on."],

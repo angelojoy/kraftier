@@ -16,6 +16,7 @@ This skill folder sits inside the Kraftier repo. Find the repo root first:
 | `$REPO/tools/` | One page per tool, plus `tools/README.md` (index) and `tools/skills/README.md`. |
 | `$REPO/prompts.md` | Copy-paste prompts. |
 | `$REPO/learning-log.md` | Dated notes. |
+| `$REPO/guide.html` | The plain-words How it works page. Update it when commands, tools or setup steps change. |
 | `$REPO/index.html` + `assets/` | The site. Content is in `assets/data.js` (categories, path, items); settings in `assets/config.js`. |
 | `templates/project-CLAUDE.md` | Template for a project's rules file (next to this file). |
 
@@ -59,7 +60,7 @@ Look it up (npm with `npm view <pkg>`, its README, or Context7). Check the autho
 4. Run **sync**. Ask before installing it.
 
 ### `sync`: update the site
-Update `$REPO/assets/data.js` to match the `.md` files. Each tool page, prompt and command is one item (id, type, cats, title, desc, like, copy, doc, link, file, by, license). Categories: start, web, mobile, motion, polish, setup. Set `updated` to today and add a `changelog` line. Then bump the `?v=` tag on every asset link in `index.html` and `brand.html` (use the short git hash) so browsers fetch the new files. Check the syntax: `node -e "global.window={};require('$REPO/assets/data.js');console.log(window.CC_DATA.items.length)"`.
+Update `$REPO/assets/data.js` to match the `.md` files. Each tool page, prompt and command is one item (id, type, cats, title, desc, like, copy, doc, link, file, by, license). Categories: start, web, mobile, motion, polish, setup. Set `updated` to today and add a `changelog` line. Then bump the `?v=` tag on every asset link in `index.html`, `brand.html` and `guide.html` (use the short git hash) so browsers fetch the new files. Check the syntax: `node -e "global.window={};require('$REPO/assets/data.js');console.log(window.CC_DATA.items.length)"`.
 
 ### `open`
 `open "$REPO/index.html"`, or the live site if the repo has GitHub Pages on.
