@@ -2,6 +2,9 @@
 
 Newest first. Add notes by hand, or with `/kraftier learn …`.
 
+## 2026-12-12
+- **Look before you build.** Every feature has been tried by someone. Study how they did it, name what's good and what's broken, and decide how yours beats it. Copying is a floor, not a goal.
+
 ## 2026-12-10
 - **Install design tools "Global", not "Project".** Tools you want in every project (Motion AI Kit, Context7, Pencil) belong at the global level. "Project" only installs into the one folder the terminal happens to be in.
 - **Motion that feels good is mostly restraint.** Keyboard actions (⌘K, search) never animate. Things you do now and then (switching tabs, saving, the details sheet) get short, purposeful motion. Exits are faster than entrances.

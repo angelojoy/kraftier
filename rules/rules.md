@@ -4,6 +4,7 @@ Claude reads these in every project. A project's own `CLAUDE.md` wins if the two
 The `/kraftier` command sets up, checks and updates this kit.
 
 ## Before building anything you can see
+0. **Check who has done it before.** Before building a feature or screen, look at the apps that already do it. Say what they get right, what they get wrong, and how ours will be better. Then build.
 1. Look at what the project is already built with (`package.json`, or the iOS project files). **Use what's there.** Don't add a second animation library if one is already in use.
 2. Read the project's `CLAUDE.md`, and its `design/` folder if it has one.
 3. If the project has no `CLAUDE.md`, suggest `/kraftier start`.
